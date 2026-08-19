@@ -1,0 +1,47 @@
+# UniversalAIBridge default configuration
+
+server:
+  host: "127.0.0.1"
+  port: 3927
+  # Only localhost is allowed for security
+  # Phase 4.1: optional API token (empty = disabled). Env UAB_API_TOKEN overrides.
+  api_token: ""
+
+browser:
+  mode: "managed"          # "managed" | "existing" (CDP; opt-in)
+  cdp_url: "http://127.0.0.1:9222"  # used when mode=existing
+  user_data_dir: "~/.uab/browser_data"
+  headless: false          # Visible browser recommended for login persistence and debugging
+  slow_mo: 50              # ms delay between actions (helps reliability)
+
+providers:
+  default: "chatgpt"
+  chatgpt:
+    enabled: true
+    base_url: "https://chatgpt.com"
+  gemini:
+    enabled: true
+    base_url: "https://gemini.google.com/app"
+  grok:
+    enabled: true
+    base_url: "https://x.com/i/grok"
+
+security:
+  approval_mode: "off"     # "off" | "on-new-session" | "always"
+  max_message_length: 100000
+  rate_limit_per_minute: 20
+
+logging:
+  level: "INFO"
+  file: "~/.uab/uab.log"
+
+# Phase 2.4: enable OpenAI tools → web protocol translation (non-streaming)
+features:
+  tool_translation_enabled: true
+
+observability:
+  enabled: false
+  level: INFO
+  log_tool_names: true
+  log_tool_arguments: false
+  log_provider_content: false

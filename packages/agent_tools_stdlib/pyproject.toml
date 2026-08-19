@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uab-agent-tools-stdlib"
+version = "0.1.0"
+description = "Standard library tool plugins for UAB agent runtime"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27.0",
+]
+
+[project.entry-points."uab.agent_tools"]
+echo_local = "agent_tools_stdlib.echo_local:EchoLocalPlugin"
+terminal_exec = "agent_tools_stdlib.terminal:TerminalExecPlugin"
+http_request = "agent_tools_stdlib.http_client:HttpRequestPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

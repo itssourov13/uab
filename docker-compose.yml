@@ -1,0 +1,14 @@
+# Optional gateway deployment — does not replace local `uab start`
+services:
+  uab-gateway:
+    build: .
+    ports:
+      - "3927:3927"
+    environment:
+      - UAB_API_TOKEN=${UAB_API_TOKEN:-}
+    volumes:
+      - uab-browser-data:/root/.uab
+    # For ExistingBrowserMode, prefer host networking + host Chrome CDP instead.
+
+volumes:
+  uab-browser-data:
